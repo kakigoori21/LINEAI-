@@ -87,6 +87,16 @@
       font-size: 0.95rem;
     }
 
+    .token-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .token-row input {
+      flex: 1;
+    }
+
     textarea {
       min-height: 120px;
       resize: vertical;
@@ -247,11 +257,14 @@
       <div class="grid-2">
         <div>
           <label for="apiUrl">GAS Webアプリ URL（.../exec）</label>
-          <input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <input id="apiUrl" type="url" autocomplete="url" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
         <div>
-          <label for="adminToken">合言葉（GASの PropertiesService: ADMIN_TOKEN）</label>
-          <input id="adminToken" type="password" placeholder="長めのランダムな合言葉を入力" />
+          <label for="adminToken">合言葉（GASの ADMIN_TOKEN に設定した値）</label>
+          <div class="token-row">
+            <input id="adminToken" type="password" autocomplete="current-password" placeholder="例: duxa-0102" />
+            <button id="toggleTokenBtn" type="button" class="secondary">表示</button>
+          </div>
         </div>
       </div>
       <div class="row">
@@ -371,7 +384,6 @@
         throw new Error("URLまたは合言葉が未入力です。");
       }
 
-      // GAS WebアプリのCORS/リダイレクト挙動を避けるため text/plain で送信
       const res = await fetch(session.apiUrl, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -485,6 +497,13 @@
       renderChats(state.chats || []);
     }
 
+    $("toggleTokenBtn").addEventListener("click", () => {
+      const input = $("adminToken");
+      const isPassword = input.type === "password";
+      input.type = isPassword ? "text" : "password";
+      $("toggleTokenBtn").textContent = isPassword ? "隠す" : "表示";
+    });
+
     $("loginBtn").addEventListener("click", async () => {
       const apiUrl = $("apiUrl").value.trim();
       const token = $("adminToken").value;
@@ -527,6 +546,8 @@
       session.token = "";
       session.selectedChatKey = "";
       $("adminToken").value = "";
+      $("adminToken").type = "password";
+      $("toggleTokenBtn").textContent = "表示";
       $("sessionBadge").textContent = "未ログイン";
       $("dashboard").classList.add("hidden");
       $("loginCard").classList.remove("hidden");
@@ -606,7 +627,6 @@
       }
     });
 
-    // 保存済みURLの復元
     const savedUrl = localStorage.getItem(STORAGE_URL_KEY);
     if (savedUrl) $("apiUrl").value = savedUrl;
   </script>
