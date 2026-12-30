@@ -7,67 +7,61 @@
   <style>
     :root {
       --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #0b1220;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #22c55e;
+      --accent-hover: #0ea5e9;
       --danger: #ef4444;
-      --border: #334155;
+      --ok: #22c55e;
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
 
     .wrap {
-      max-width: 1040px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 24px 16px 64px;
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
       margin-bottom: 20px;
     }
 
-    h1 { font-size: 1.4rem; margin: 0; }
-    .badge {
-      font-size: 0.8rem;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
     }
 
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 16px;
     }
 
     .card h2 {
-      font-size: 1.05rem;
       margin: 0 0 12px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      font-size: 1.05rem;
     }
 
     label {
@@ -82,71 +76,83 @@
       padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--panel-2);
+      background: var(--card);
       color: var(--text);
       font-size: 0.95rem;
-    }
-
-    .token-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .token-row input {
-      flex: 1;
+      margin-bottom: 12px;
     }
 
     textarea {
-      min-height: 120px;
+      min-height: 96px;
       resize: vertical;
     }
 
     .row {
       display: flex;
+      gap: 8px;
       flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
-      margin-top: 12px;
     }
 
     button {
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 8px;
-      border: 0;
-      font-weight: 600;
-      cursor: pointer;
+      border: none;
       background: var(--accent);
-      color: #06202a;
+      color: #082f49;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
     }
 
+    button:hover { background: var(--accent-hover); }
     button.secondary {
-      background: #334155;
+      background: var(--card);
       color: var(--text);
+      border: 1px solid var(--border);
     }
-
-    button.success {
-      background: var(--accent-2);
-      color: #052e16;
-    }
-
     button.danger {
       background: var(--danger);
       color: #fff;
     }
 
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 0.9rem;
     }
 
-    .hidden { display: none; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .toast {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      min-height: 1.3em;
+    }
+    .toast.ok { color: var(--ok); }
+    .toast.err { color: #fca5a5; }
 
     .chat-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 360px;
+      max-height: 320px;
       overflow: auto;
     }
 
@@ -157,478 +163,318 @@
       gap: 8px;
       padding: 10px 12px;
       border-radius: 8px;
-      background: var(--panel-2);
+      background: var(--card);
       border: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .chat-item.active {
-      border-color: var(--accent);
-    }
-
-    .chat-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.88rem;
     }
 
     .history-box {
-      background: var(--panel-2);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 12px;
-      min-height: 220px;
       max-height: 360px;
       overflow: auto;
       white-space: pre-wrap;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
     .msg {
       padding: 8px 10px;
       border-radius: 8px;
       margin-bottom: 8px;
-      background: rgba(148, 163, 184, 0.1);
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 3px solid var(--accent);
     }
 
-    .msg.assistant {
-      background: rgba(56, 189, 248, 0.12);
-    }
+    .msg.user { border-left-color: #a78bfa; }
 
-    .status {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--accent);
-      min-height: 1.4em;
-    }
-
-    .status.error { color: #fca5a5; }
-
-    .meta-bar {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
+    .meta {
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 520px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .modal-preview {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      white-space: pre-wrap;
-      max-height: 220px;
-      overflow: auto;
-      margin: 12px 0;
+      margin-bottom: 4px;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <h1>Duxa 管理コンソール</h1>
-      <span class="badge" id="sessionBadge">未ログイン</span>
-    </header>
+    <h1>Duxa 管理画面</h1>
+    <div class="subtitle">AIモード切替・クールダウン・チャット履歴・一斉送信（Gemini / Groq 2本体制）</div>
 
-    <!-- 合言葉ログイン -->
-    <section class="card" id="loginCard">
-      <h2>合言葉ログイン</h2>
-      <div class="grid-2">
-        <div>
-          <label for="apiUrl">GAS Webアプリ URL（.../exec）</label>
-          <input id="apiUrl" type="url" autocomplete="url" placeholder="https://script.google.com/macros/s/.../exec" />
-        </div>
-        <div>
-          <label for="adminToken">合言葉（GASの ADMIN_TOKEN に設定した値）</label>
-          <div class="token-row">
-            <input id="adminToken" type="password" autocomplete="current-password" placeholder="例: duxa-0102" />
-            <button id="toggleTokenBtn" type="button" class="secondary">表示</button>
-          </div>
-        </div>
+    <div class="status-bar">
+      <div>
+        接続状態: <span id="connBadge" class="badge">未接続</span>
+        <span id="modelsText" class="subtitle" style="margin-left:8px;"></span>
       </div>
       <div class="row">
-        <label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--text);">
-          <input id="rememberUrl" type="checkbox" style="width:auto;" checked />
-          URLだけブラウザに記憶する（合言葉は保存しない）
-        </label>
-        <button id="loginBtn" type="button">ログインして状態取得</button>
+        <button id="refreshBtn" class="secondary" type="button">状態を再読み込み</button>
       </div>
-      <div class="status" id="loginStatus"></div>
-    </section>
+    </div>
 
-    <!-- 管理本体 -->
-    <main id="dashboard" class="hidden">
+    <div class="grid">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <h2 style="margin:0;">現在の構成・統計</h2>
-          <div class="row" style="margin:0;">
-            <button id="refreshBtn" type="button" class="secondary">再読み込み</button>
-            <button id="logoutBtn" type="button" class="secondary">ログアウト</button>
-          </div>
+        <h2>接続設定</h2>
+        <label for="endpointInput">APIエンドポイント（Cloudflare Workers URL）</label>
+        <input id="endpointInput" type="url" placeholder="https://your-worker.workers.dev" />
+
+        <label for="tokenInput">ADMIN_TOKEN（合言葉）</label>
+        <input id="tokenInput" type="password" placeholder="合言葉を入力" />
+
+        <div class="row">
+          <button id="connectBtn" type="button">接続して取得</button>
+          <button id="clearSessionBtn" class="secondary" type="button">入力をクリア</button>
         </div>
-        <div class="meta-bar" id="summaryBar">読み込み待ち...</div>
+        <div id="connToast" class="toast"></div>
       </div>
 
-      <div class="grid-2">
-        <!-- クールダウン変更 -->
-        <section class="card">
-          <h2>連投クールダウン設定</h2>
-          <label for="cooldownSec">クールダウン秒数（0〜60）</label>
-          <input id="cooldownSec" type="number" min="0" max="60" value="5" />
+      <div class="card">
+        <h2>AI・クールダウン設定</h2>
 
-          <label for="cooldownMode" style="margin-top:10px;">制限時の挙動</label>
-          <select id="cooldownMode">
-            <option value="notice">notice（案内メッセージを返信）</option>
-            <option value="silent">silent（無言スキップ）</option>
-          </select>
+        <label for="aiModeSelect">AIモード（優先順位 / 固定）</label>
+        <select id="aiModeSelect">
+          <option value="auto">auto（Gemini → Groq 自動フォールバック）</option>
+          <option value="gemini_first">gemini_first（Gemini優先・失敗時Groq）</option>
+          <option value="groq_first">groq_first（Groq優先・失敗時Gemini）</option>
+          <option value="gemini_only">gemini_only（Gemini固定・フォールバックなし）</option>
+          <option value="groq_only">groq_only（Groq固定・フォールバックなし）</option>
+        </select>
 
-          <div class="row">
-            <button id="saveConfigBtn" type="button" class="success">設定を保存</button>
-          </div>
-          <div class="status" id="configStatus"></div>
-        </section>
+        <label for="cooldownInput">クールダウン秒数（0〜60）</label>
+        <input id="cooldownInput" type="number" min="0" max="60" value="5" />
 
-        <!-- Broadcast 一斉送信 -->
-        <section class="card">
-          <h2>Broadcast 一斉送信</h2>
-          <label for="broadcastText">送信メッセージ（友だち全体に配信されます）</label>
-          <textarea id="broadcastText" maxlength="4900" placeholder="【Duxaからのお知らせ】..."></textarea>
-          <div class="meta-bar">
-            <span>LINE送信枠を消費します</span>
-            <span id="charCount">0 / 4900</span>
-          </div>
-          <div class="row">
-            <button id="openBroadcastModalBtn" type="button" class="danger">送信内容を確認する</button>
-          </div>
-          <div class="status" id="broadcastStatus"></div>
-        </section>
+        <label for="cooldownModeSelect">クールダウン中の通知</label>
+        <select id="cooldownModeSelect">
+          <option value="notice">notice（待機秒数を返信）</option>
+          <option value="silent">silent（無言でスキップ）</option>
+        </select>
+
+        <button id="saveConfigBtn" type="button">設定を保存</button>
+        <div id="configToast" class="toast"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2>一斉送信（LINE Broadcast）</h2>
+      <label for="broadcastText">送信メッセージ</label>
+      <textarea id="broadcastText" placeholder="Duxaからお知らせしたい内容を入力..."></textarea>
+      <button id="broadcastBtn" class="danger" type="button">全員へ送信</button>
+      <div id="broadcastToast" class="toast"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>チャット一覧（履歴あり）</h2>
+        <div id="chatList" class="chat-list">
+          <div class="subtitle">未取得</div>
+        </div>
       </div>
 
-      <!-- 履歴プレビュー＆リセット -->
-      <section class="card">
-        <h2>会話履歴プレビュー＆リセット</h2>
-        <div class="grid-2">
-          <div>
-            <label>保存済みトーク一覧</label>
-            <div class="chat-list" id="chatList"></div>
-          </div>
-          <div>
-            <label id="selectedChatLabel">トークを選択してください</label>
-            <div class="history-box" id="historyBox">履歴がここに表示されます。</div>
-            <div class="row">
-              <button id="resetChatBtn" type="button" class="danger" disabled>この履歴をリセット</button>
-            </div>
-            <div class="status" id="historyStatus"></div>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- 一斉送信 確認モーダル -->
-  <div class="modal-backdrop" id="broadcastModal">
-    <div class="modal">
-      <h2 style="margin:0 0 8px;">Broadcast 送信確認</h2>
-      <p style="margin:0;color:var(--muted);font-size:0.9rem;">
-        以下の内容を友だち全員へ一斉送信します。取り消しはできません。
-      </p>
-      <div class="modal-preview" id="modalPreview"></div>
-      <div class="row" style="justify-content:flex-end;">
-        <button id="cancelBroadcastBtn" type="button" class="secondary">キャンセル</button>
-        <button id="confirmBroadcastBtn" type="button" class="danger">今すぐ一斉送信</button>
+      <div class="card">
+        <h2>会話履歴プレビュー（<span id="selectedChatLabel">未選択</span>）</h2>
+        <div id="historyBox" class="history-box">チャットを選ぶと履歴が表示されます。</div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_URL_KEY = "duxa_admin_api_url";
-
-    let session = {
-      apiUrl: "",
-      token: "",
-      chats: [],
-      selectedChatKey: ""
+    const STORAGE_KEYS = {
+      ENDPOINT: "duxa_admin_endpoint",
+      TOKEN: "duxa_admin_token"
     };
 
     const $ = (id) => document.getElementById(id);
 
-    function setStatus(id, text, isError = false) {
-      const el = $(id);
-      el.textContent = text || "";
-      el.classList.toggle("error", Boolean(isError));
+    function init() {
+      $("endpointInput").value = sessionStorage.getItem(STORAGE_KEYS.ENDPOINT) || "";
+      $("tokenInput").value = sessionStorage.getItem(STORAGE_KEYS.TOKEN) || "";
+
+      $("connectBtn").addEventListener("click", () => loadState(true));
+      $("refreshBtn").addEventListener("click", () => loadState(false));
+      $("clearSessionBtn").addEventListener("click", () => {
+        sessionStorage.removeItem(STORAGE_KEYS.ENDPOINT);
+        sessionStorage.removeItem(STORAGE_KEYS.TOKEN);
+        $("endpointInput").value = "";
+        $("tokenInput").value = "";
+        setToast("connToast", "セッション情報をクリアしました。", true);
+      });
+      $("saveConfigBtn").addEventListener("click", saveConfig);
+      $("broadcastBtn").addEventListener("click", sendBroadcast);
     }
 
-    async function callApi(action, payload = {}) {
-      if (!session.apiUrl || !session.token) {
-        throw new Error("URLまたは合言葉が未入力です。");
-      }
+    function setToast(id, msg, isOk) {
+      const el = $(id);
+      el.textContent = msg;
+      el.className = "toast " + (isOk ? "ok" : "err");
+    }
 
-      const res = await fetch(session.apiUrl, {
+    function getAuth() {
+      const endpoint = $("endpointInput").value.trim().replace(/\/+$/, "");
+      const token = $("tokenInput").value.trim();
+      if (!endpoint) throw new Error("APIエンドポイントを入力してください。");
+      if (!token) throw new Error("ADMIN_TOKEN を入力してください。");
+      return { endpoint, token };
+    }
+
+    async function callApi(payload) {
+      const { endpoint, token } = getAuth();
+      const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action,
-          token: session.token,
-          ...payload
-        }),
-        redirect: "follow"
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, token })
       });
-
-      const raw = await res.text();
-      let data;
-      try {
-        data = JSON.parse(raw);
-      } catch (_) {
-        throw new Error("GASからJSON以外の応答が返りました（公開設定やURLを確認してください）。");
-      }
-
+      const data = await res.json();
       if (!res.ok || !data.ok) {
         throw new Error(data.error || `HTTP ${res.status}`);
       }
       return data;
     }
 
-    function renderSummary(state) {
-      const models = Array.isArray(state.models) ? state.models.join(" → ") : "未取得";
-      $("summaryBar").textContent =
-        `モデル: ${models} | クールダウン: ${state.cooldownSeconds}秒 (${state.cooldownMode}) | 履歴保持数: ${state.chats.length}件`;
+    async function loadState(saveSession) {
+      try {
+        const { endpoint, token } = getAuth();
+        const data = await callApi({ action: "get_state" });
+
+        if (saveSession) {
+          sessionStorage.setItem(STORAGE_KEYS.ENDPOINT, endpoint);
+          sessionStorage.setItem(STORAGE_KEYS.TOKEN, token);
+        }
+
+        $("connBadge").textContent = "接続OK";
+        $("modelsText").textContent = `モデル: ${(data.models || []).join(" / ")} (max履歴: ${data.maxHistoryTurns ?? 20})`;
+
+        if (data.aiMode) $("aiModeSelect").value = data.aiMode;
+        if (typeof data.cooldownSeconds === "number") $("cooldownInput").value = data.cooldownSeconds;
+        if (data.cooldownMode) $("cooldownModeSelect").value = data.cooldownMode;
+
+        renderChats(data.chats || []);
+        setToast("connToast", "状態を取得しました。", true);
+      } catch (err) {
+        $("connBadge").textContent = "エラー";
+        setToast("connToast", "取得失敗: " + err.message, false);
+      }
     }
 
     function renderChats(chats) {
-      session.chats = Array.isArray(chats) ? chats : [];
-      const list = $("chatList");
-      list.innerHTML = "";
-
-      if (session.chats.length === 0) {
-        list.innerHTML = '<div class="chat-meta">保存済みの履歴はありません。</div>';
-        $("selectedChatLabel").textContent = "トークを選択してください";
-        $("historyBox").textContent = "履歴なし";
-        $("resetChatBtn").disabled = true;
+      const box = $("chatList");
+      if (!chats.length) {
+        box.innerHTML = '<div class="subtitle">履歴のあるチャットはありません。</div>';
         return;
       }
+      box.innerHTML = "";
+      chats.forEach((c) => {
+        const row = document.createElement("div");
+        row.className = "chat-item";
 
-      session.chats.forEach((chat) => {
-        const item = document.createElement("div");
-        item.className = "chat-item" + (chat.chatKey === session.selectedChatKey ? " active" : "");
-        item.innerHTML = `
-          <div>
-            <div><strong>${escapeHtml(chat.chatKey)}</strong></div>
-            <div class="chat-meta">メッセージ数: ${chat.count}件</div>
-          </div>
-          <span class="chat-meta">開く</span>
-        `;
-        item.addEventListener("click", () => selectChat(chat.chatKey));
-        list.appendChild(item);
+        const info = document.createElement("div");
+        info.textContent = `${c.chatKey} (${c.count}件)`;
+
+        const actions = document.createElement("div");
+        actions.className = "row";
+
+        const viewBtn = document.createElement("button");
+        viewBtn.type = "button";
+        viewBtn.className = "secondary";
+        viewBtn.textContent = "表示";
+        viewBtn.addEventListener("click", () => viewHistory(c.chatKey));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "削除";
+        delBtn.addEventListener("click", () => clearChat(c.chatKey));
+
+        actions.append(viewBtn, delBtn);
+        row.append(info, actions);
+        box.append(row);
       });
-
-      const targetKey =
-        session.chats.some((c) => c.chatKey === session.selectedChatKey)
-          ? session.selectedChatKey
-          : session.chats[0].chatKey;
-      selectChat(targetKey);
     }
 
-    async function selectChat(chatKey) {
-      session.selectedChatKey = chatKey;
-      document.querySelectorAll(".chat-item").forEach((el, idx) => {
-        el.classList.toggle("active", session.chats[idx] && session.chats[idx].chatKey === chatKey);
-      });
-
-      $("selectedChatLabel").textContent = `履歴プレビュー: ${chatKey}`;
+    async function viewHistory(chatKey) {
+      $("selectedChatLabel").textContent = chatKey;
       $("historyBox").textContent = "読み込み中...";
-      $("resetChatBtn").disabled = true;
-      setStatus("historyStatus", "");
-
       try {
-        const data = await callApi("get_history", { chatKey });
-        const history = Array.isArray(data.history) ? data.history : [];
-        if (history.length === 0) {
-          $("historyBox").textContent = "このトークに履歴はありません。";
-        } else {
-          $("historyBox").innerHTML = history
-            .map((m) => {
-              const roleClass = m.role === "assistant" ? "msg assistant" : "msg";
-              const speaker = m.speaker || m.role || "unknown";
-              return `<div class="${roleClass}"><strong>${escapeHtml(speaker)}:</strong>\n${escapeHtml(m.text || "")}</div>`;
-            })
-            .join("");
+        const data = await callApi({ action: "get_history", chatKey });
+        const list = data.history || [];
+        if (!list.length) {
+          $("historyBox").textContent = "履歴は空です。";
+          return;
         }
-        $("resetChatBtn").disabled = false;
+        $("historyBox").innerHTML = list.map((m) => {
+          const cls = m.role === "user" ? "msg user" : "msg";
+          const who = escapeHtml(m.speaker || m.role || "");
+          const at = escapeHtml(m.at || "");
+          const txt = escapeHtml(m.text || "");
+          return `<div class="${cls}"><div class="meta">${who} ・ ${at}</div><div>${txt}</div></div>`;
+        }).join("");
       } catch (err) {
-        $("historyBox").textContent = "取得に失敗しました。";
-        setStatus("historyStatus", err.message, true);
+        $("historyBox").textContent = "読み込み失敗: " + err.message;
       }
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-
-    async function loadDashboard() {
-      const state = await callApi("get_state");
-      renderSummary(state);
-      $("cooldownSec").value = Number(state.cooldownSeconds ?? 5);
-      $("cooldownMode").value = state.cooldownMode === "silent" ? "silent" : "notice";
-      renderChats(state.chats || []);
-    }
-
-    $("toggleTokenBtn").addEventListener("click", () => {
-      const input = $("adminToken");
-      const isPassword = input.type === "password";
-      input.type = isPassword ? "text" : "password";
-      $("toggleTokenBtn").textContent = isPassword ? "隠す" : "表示";
-    });
-
-    $("loginBtn").addEventListener("click", async () => {
-      const apiUrl = $("apiUrl").value.trim();
-      const token = $("adminToken").value;
-      setStatus("loginStatus", "認証中...");
-      $("loginBtn").disabled = true;
-
+    async function clearChat(chatKey) {
+      if (!confirm(`${chatKey} の履歴とクールダウンを削除しますか？`)) return;
       try {
-        session.apiUrl = apiUrl;
-        session.token = token;
-        await loadDashboard();
-
-        if ($("rememberUrl").checked) {
-          localStorage.setItem(STORAGE_URL_KEY, apiUrl);
-        } else {
-          localStorage.removeItem(STORAGE_URL_KEY);
+        await callApi({ action: "clear_history", chatKey });
+        if ($("selectedChatLabel").textContent === chatKey) {
+          $("selectedChatLabel").textContent = "未選択";
+          $("historyBox").textContent = "削除しました。";
         }
-
-        $("sessionBadge").textContent = "認証済み";
-        $("loginCard").classList.add("hidden");
-        $("dashboard").classList.remove("hidden");
-        setStatus("loginStatus", "");
+        await loadState(false);
+        setToast("connToast", `${chatKey} を削除しました。`, true);
       } catch (err) {
-        session.token = "";
-        setStatus("loginStatus", "ログイン失敗: " + err.message, true);
-      } finally {
-        $("loginBtn").disabled = false;
+        setToast("connToast", "削除失敗: " + err.message, false);
       }
-    });
+    }
 
-    $("refreshBtn").addEventListener("click", async () => {
+    async function saveConfig() {
       try {
-        await loadDashboard();
-        setStatus("configStatus", "最新状態に更新しました。");
+        const cooldownSeconds = Number($("cooldownInput").value);
+        const cooldownMode = $("cooldownModeSelect").value;
+        const aiMode = $("aiModeSelect").value;
+
+        const data = await callApi({
+          action: "update_config",
+          cooldownSeconds,
+          cooldownMode,
+          aiMode
+        });
+
+        setToast(
+          "configToast",
+          `保存完了（AIモード: ${data.aiMode} / クールダウン: ${data.cooldownSeconds}秒 / ${data.cooldownMode}）`,
+          true
+        );
       } catch (err) {
-        setStatus("configStatus", err.message, true);
+        setToast("configToast", "保存失敗: " + err.message, false);
       }
-    });
+    }
 
-    $("logoutBtn").addEventListener("click", () => {
-      session.token = "";
-      session.selectedChatKey = "";
-      $("adminToken").value = "";
-      $("adminToken").type = "password";
-      $("toggleTokenBtn").textContent = "表示";
-      $("sessionBadge").textContent = "未ログイン";
-      $("dashboard").classList.add("hidden");
-      $("loginCard").classList.remove("hidden");
-    });
-
-    $("saveConfigBtn").addEventListener("click", async () => {
-      const cooldownSeconds = Number($("cooldownSec").value);
-      const cooldownMode = $("cooldownMode").value;
-      if (Number.isNaN(cooldownSeconds) || cooldownSeconds < 0 || cooldownSeconds > 60) {
-        setStatus("configStatus", "秒数は0〜60の範囲で入力してください。", true);
-        return;
-      }
-
-      $("saveConfigBtn").disabled = true;
-      setStatus("configStatus", "保存中...");
-      try {
-        await callApi("update_config", { cooldownSeconds, cooldownMode });
-        await loadDashboard();
-        setStatus("configStatus", "クールダウン設定を保存しました。");
-      } catch (err) {
-        setStatus("configStatus", err.message, true);
-      } finally {
-        $("saveConfigBtn").disabled = false;
-      }
-    });
-
-    $("resetChatBtn").addEventListener("click", async () => {
-      const chatKey = session.selectedChatKey;
-      if (!chatKey) return;
-      if (!confirm(`「${chatKey}」の会話履歴をリセットしますか？`)) return;
-
-      $("resetChatBtn").disabled = true;
-      setStatus("historyStatus", "リセット中...");
-      try {
-        await callApi("clear_history", { chatKey });
-        await loadDashboard();
-        setStatus("historyStatus", "履歴をリセットしました。");
-      } catch (err) {
-        setStatus("historyStatus", err.message, true);
-        $("resetChatBtn").disabled = false;
-      }
-    });
-
-    $("broadcastText").addEventListener("input", () => {
-      $("charCount").textContent = `${$("broadcastText").value.length} / 4900`;
-    });
-
-    $("openBroadcastModalBtn").addEventListener("click", () => {
+    async function sendBroadcast() {
       const text = $("broadcastText").value.trim();
       if (!text) {
-        setStatus("broadcastStatus", "送信するメッセージを入力してください。", true);
+        setToast("broadcastToast", "送信するメッセージを入力してください。", false);
         return;
       }
-      setStatus("broadcastStatus", "");
-      $("modalPreview").textContent = text;
-      $("broadcastModal").classList.add("open");
-    });
+      if (!confirm("LINEの友だち全員に一斉送信します。よろしいですか？")) return;
 
-    $("cancelBroadcastBtn").addEventListener("click", () => {
-      $("broadcastModal").classList.remove("open");
-    });
-
-    $("confirmBroadcastBtn").addEventListener("click", async () => {
-      const text = $("broadcastText").value.trim();
-      $("confirmBroadcastBtn").disabled = true;
       try {
-        await callApi("broadcast", { text });
-        $("broadcastModal").classList.remove("open");
+        await callApi({ action: "broadcast", text });
         $("broadcastText").value = "";
-        $("charCount").textContent = "0 / 4900";
-        setStatus("broadcastStatus", "一斉送信が完了しました。");
+        setToast("broadcastToast", "一斉送信しました。", true);
       } catch (err) {
-        $("broadcastModal").classList.remove("open");
-        setStatus("broadcastStatus", "送信失敗: " + err.message, true);
-      } finally {
-        $("confirmBroadcastBtn").disabled = false;
+        setToast("broadcastToast", "送信失敗: " + err.message, false);
       }
-    });
+    }
 
-    const savedUrl = localStorage.getItem(STORAGE_URL_KEY);
-    if (savedUrl) $("apiUrl").value = savedUrl;
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    init();
   </script>
 </body>
 </html>
